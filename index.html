@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuizNova — Test Your Knowledge. Beat the Clock.</title>
+  <meta name="description" content="QuizNova is a personalized learning & quiz platform with 10 categories, Smart Weakness Analyzer, Daily Challenge, Practice/Exam modes, and 6 accessible themes.">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('quiznova_theme_v1');
+        var valid = ['light', 'dark', 'purple', 'blue', 'green', 'sunset'];
+        document.documentElement.setAttribute('data-theme', valid.indexOf(t) !== -1 ? t : 'dark');
+        var a = JSON.parse(localStorage.getItem('quiznova_a11y_v1') || '{}');
+        if (a.fontScale) document.documentElement.setAttribute('data-font-scale', a.fontScale);
+        if (a.highContrast) document.documentElement.setAttribute('data-contrast', 'high');
+        if (a.reducedMotion) document.documentElement.setAttribute('data-motion', 'reduce');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand" aria-label="QuizNova Home">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </span>
+        <span class="brand-text">Quiz<span>Nova</span></span>
+      </a>
+
+      <nav id="primary-nav" class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link active" aria-current="page">Home</a>
+        <a href="#categories" class="nav-link">Categories</a>
+        <a href="analytics.html" class="nav-link">Analytics</a>
+        <a href="instructions.html" class="nav-link">Instructions</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="#categories" class="nav-cta">Start Quiz</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" type="button" class="theme-trigger-btn" aria-label="Customize theme and accessibility settings">
+          <span class="theme-trigger-dot" aria-hidden="true"></span>
+          <span id="theme-trigger-label" class="theme-label-text">Dark</span>
+        </button>
+
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <!-- Hero Section -->
+      <section class="hero" aria-labelledby="hero-heading">
+        <div>
+          <span class="badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            Personalized Learning · 10 Categories
+          </span>
+          <h1 id="hero-heading" class="hero-title">
+            Test Your Knowledge. <span class="gradient-text">Beat the Clock.</span>
+          </h1>
+          <p class="hero-description">
+            Master 10 subjects with Exam &amp; Practice modes, a Smart Weakness Analyzer that pinpoints topics to revise, Daily Challenges, XP streaks, and full accessibility controls.
+          </p>
+          <div class="hero-actions">
+            <a href="#categories" class="btn btn-primary">
+              Browse Categories
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <button id="hero-configure-btn" type="button" class="btn btn-secondary">Quick Start Quiz</button>
+            <a href="analytics.html" class="btn btn-secondary">Analytics Dashboard</a>
+          </div>
+        </div>
+
+        <aside class="glass-card hero-preview-card" aria-label="Sample quiz interface preview">
+          <div class="preview-header">
+            <span class="answered-pill">Computer Science · Medium</span>
+            <span class="preview-timer">04:12</span>
+          </div>
+          <p class="preview-question">What is the worst-case time complexity of Binary Search on a sorted array?</p>
+          <div class="preview-options">
+            <div class="preview-option">
+              <span class="preview-key">A</span>
+              <span>O(1)</span>
+            </div>
+            <div class="preview-option">
+              <span class="preview-key">B</span>
+              <span>O(n)</span>
+            </div>
+            <div class="preview-option is-highlighted">
+              <span class="preview-key">C</span>
+              <span>O(log n)</span>
+            </div>
+            <div class="preview-option">
+              <span class="preview-key">D</span>
+              <span>O(n log n)</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Daily Challenge & Student Learning Pulse -->
+      <section class="daily-hub-grid" aria-label="Daily challenge and progress summary">
+        <article class="glass-card daily-card">
+          <div class="daily-top">
+            <span id="daily-date-badge" class="badge">Daily Challenge</span>
+            <span id="daily-status-pill" class="answered-pill">5 Questions · 3 Mins · +30 Bonus XP</span>
+          </div>
+          <div>
+            <h2>Today's Daily Challenge</h2>
+            <p id="daily-description">Take today's curated 5-question cross-subject sprint to earn a +30 XP Daily Bonus and keep your learning streak alive.</p>
+          </div>
+          <div class="daily-actions">
+            <button id="daily-start-btn" type="button" class="btn btn-primary btn-sm">Start Daily Challenge</button>
+            <a href="analytics.html" class="btn btn-secondary btn-sm">View Full Analytics</a>
+          </div>
+        </article>
+
+        <aside class="glass-card pulse-card" aria-label="Your learning stats">
+          <div class="daily-top">
+            <h2>Your Progress</h2>
+            <span id="pulse-level-badge" class="badge">Level 1</span>
+          </div>
+          <div class="pulse-stats-row">
+            <div class="pulse-mini">
+              <strong id="pulse-xp">0 XP</strong>
+              <span>Total XP</span>
+            </div>
+            <div class="pulse-mini">
+              <strong id="pulse-streak">0 Days</strong>
+              <span>Streak</span>
+            </div>
+            <div class="pulse-mini">
+              <strong id="pulse-quizzes">0</strong>
+              <span>Quizzes</span>
+            </div>
+            <div class="pulse-mini">
+              <strong id="pulse-badges">0/8</strong>
+              <span>Badges</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Quiz Categories Section -->
+      <section id="categories" class="section" aria-labelledby="categories-heading">
+        <div class="section-header">
+          <h2 id="categories-heading" class="section-title">Quiz Categories</h2>
+          <p class="section-subtitle">Select any subject below to choose Exam or Practice Mode, question count, and difficulty level.</p>
+        </div>
+
+        <div id="categories-grid" class="categories-grid" aria-live="polite"></div>
+      </section>
+
+      <!-- Features Section -->
+      <section class="section" aria-labelledby="features-heading">
+        <div class="section-header">
+          <h2 id="features-heading" class="section-title">Personalized Learning Features</h2>
+          <p class="section-subtitle">Built to diagnose weak topics, reinforce mistakes, and adapt to every learner.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="glass-card glass-card-interactive feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+              </svg>
+            </div>
+            <h3>Smart Weakness Analyzer</h3>
+            <p>Analyzes every quiz by category and sub-topic, pinpointing weak areas and launching targeted revision quizzes.</p>
+          </article>
+
+          <article class="glass-card glass-card-interactive feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <h3>Exam &amp; Practice Modes</h3>
+            <p>Challenge the countdown clock in Exam Mode, or learn calmly with instant explanations in Practice Mode.</p>
+          </article>
+
+          <article class="glass-card glass-card-interactive feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20V10"></path>
+                <path d="M18 20V4"></path>
+                <path d="M6 20v-4"></path>
+              </svg>
+            </div>
+            <h3>Analytics, XP &amp; Accessibility</h3>
+            <p>Track accuracy trends, earn real milestone badges, and customize 6 themes, font scale, contrast, and motion.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Quiz Configuration Modal -->
+  <div id="quiz-config-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="config-category-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="badge" style="margin-bottom: 0.5rem;">Configure Quiz</span>
+          <h2 id="config-category-title">Computer Science</h2>
+          <p id="config-category-stats" class="modal-subtitle" style="margin-bottom: 0;"></p>
+        </div>
+        <button id="config-close-btn" type="button" class="modal-close-btn" aria-label="Close quiz configuration">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="config-group" style="margin-top: 1.05rem;">
+        <span class="config-label">Learning Mode</span>
+        <div class="segmented-options segmented-two" role="group" aria-label="Quiz learning mode">
+          <button type="button" class="seg-btn is-selected" data-config-mode="exam" aria-pressed="true">
+            Exam Mode
+            <small>Timed · Auto-submit</small>
+          </button>
+          <button type="button" class="seg-btn" data-config-mode="practice" aria-pressed="false">
+            Practice Mode
+            <small>Relaxed · Instant hints</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="config-group">
+        <span class="config-label">Number of Questions</span>
+        <div class="segmented-options" role="group" aria-label="Number of questions">
+          <button type="button" class="seg-btn is-selected" data-config-count="5" aria-pressed="true">
+            5 Questions
+            <small>3 Minutes</small>
+          </button>
+          <button type="button" class="seg-btn" data-config-count="10" aria-pressed="false">
+            10 Questions
+            <small>5 Minutes</small>
+          </button>
+          <button type="button" class="seg-btn" data-config-count="15" aria-pressed="false">
+            15 Questions
+            <small>8 Minutes</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="config-group">
+        <span class="config-label">Difficulty Level</span>
+        <div class="segmented-options" role="group" aria-label="Difficulty level">
+          <button type="button" class="seg-btn is-selected" data-config-difficulty="Easy" aria-pressed="true">
+            Easy
+            <small>Basic concepts</small>
+          </button>
+          <button type="button" class="seg-btn" data-config-difficulty="Medium" aria-pressed="false">
+            Medium
+            <small>Conceptual</small>
+          </button>
+          <button type="button" class="seg-btn" data-config-difficulty="Hard" aria-pressed="false">
+            Hard
+            <small>Challenging</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="config-info-bar">
+        <span>Duration: <strong id="config-duration-text">3 Minutes</strong></span>
+        <span>Pool: <strong id="config-available-text">7 Easy available</strong></span>
+      </div>
+
+      <div id="config-warning" class="config-warning" role="alert" hidden>
+        <p id="config-warning-text"></p>
+        <label class="config-checkbox">
+          <input id="config-mixed-fallback" type="checkbox">
+          <span>Fill remaining slots from other difficulties in this category</span>
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button id="config-cancel-btn" type="button" class="btn btn-secondary btn-sm">Cancel</button>
+        <button id="config-start-btn" type="button" class="btn btn-primary btn-sm">Start Exam (5 Questions)</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 QuizNova. Built for personalized, accessible online learning.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="instructions.html">Instructions</a>
+        <a href="about.html">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/themes.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/categories.js"></script>
+</body>
+</html>

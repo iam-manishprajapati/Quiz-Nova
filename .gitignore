@@ -1,0 +1,23 @@
+
+# IDE and editor files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment variables and secrets
+.env
+.env.local
+
+# Logs
+*.log
+
+# Dependencies (if added in future)
+node_modules/
+
+# Build and temporary files
+dist/
+build/

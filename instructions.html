@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instructions — QuizNova</title>
+  <meta name="description" content="Learn how QuizNova Exam Mode, Practice Mode, Daily Challenges, Smart Weakness Analyzer, and Accessibility controls work.">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('quiznova_theme_v1');
+        var valid = ['light', 'dark', 'purple', 'blue', 'green', 'sunset'];
+        document.documentElement.setAttribute('data-theme', valid.indexOf(t) !== -1 ? t : 'dark');
+        var a = JSON.parse(localStorage.getItem('quiznova_a11y_v1') || '{}');
+        if (a.fontScale) document.documentElement.setAttribute('data-font-scale', a.fontScale);
+        if (a.highContrast) document.documentElement.setAttribute('data-contrast', 'high');
+        if (a.reducedMotion) document.documentElement.setAttribute('data-motion', 'reduce');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand" aria-label="QuizNova Home">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </span>
+        <span class="brand-text">Quiz<span>Nova</span></span>
+      </a>
+
+      <nav id="primary-nav" class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html#categories" class="nav-link">Categories</a>
+        <a href="analytics.html" class="nav-link">Analytics</a>
+        <a href="instructions.html" class="nav-link active" aria-current="page">Instructions</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="index.html#categories" class="nav-cta">Start Quiz</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" type="button" class="theme-trigger-btn" aria-label="Customize theme and accessibility settings">
+          <span class="theme-trigger-dot" aria-hidden="true"></span>
+          <span id="theme-trigger-label" class="theme-label-text">Dark</span>
+        </button>
+
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="container narrow-container">
+      <section class="page-hero">
+        <span class="badge">
+          <span class="badge-dot" aria-hidden="true"></span>
+          Before You Begin
+        </span>
+        <h1>Quiz Instructions</h1>
+        <p>Understand Exam Mode, Practice Mode, Daily Challenges, keyboard shortcuts, and how QuizNova diagnoses weak topics.</p>
+      </section>
+
+      <section class="glass-card rules-card" aria-label="Quiz format and rules">
+        <div class="overview-pills">
+          <div class="overview-pill">
+            <strong>Exam / Practice</strong>
+            <span>2 Learning Modes</span>
+          </div>
+          <div class="overview-pill">
+            <strong>3 / 5 / 8m</strong>
+            <span>Exam Countdown</span>
+          </div>
+          <div class="overview-pill">
+            <strong>+10 XP</strong>
+            <span>Per Correct Answer</span>
+          </div>
+          <div class="overview-pill">
+            <strong>1–4 / Arrows</strong>
+            <span>Keyboard Shortcuts</span>
+          </div>
+        </div>
+
+        <ol class="rules-list">
+          <li class="rule-item">
+            <span class="rule-number">1</span>
+            <p><strong>Exam Mode vs. Practice Mode:</strong> In <strong>Exam Mode</strong>, a countdown timer runs and explanations stay hidden until submission. In <strong>Practice Mode</strong>, there is no countdown pressure and explanations appear immediately after each answer.</p>
+          </li>
+          <li class="rule-item">
+            <span class="rule-number">2</span>
+            <p><strong>10 Categories &amp; Smart Randomizer:</strong> Pick any category on the Home Page, choose <strong>5, 10, or 15 questions</strong> and <strong>Easy, Medium, or Hard</strong> difficulty. Recently seen questions are avoided automatically.</p>
+          </li>
+          <li class="rule-item">
+            <span class="rule-number">3</span>
+            <p><strong>Daily Challenge &amp; Gamification:</strong> Complete today's 5-question Daily Challenge for a <strong>+30 XP bonus</strong> (once per day), earn <strong>+10 XP</strong> per correct answer, build daily streaks, and unlock real milestone badges.</p>
+          </li>
+          <li class="rule-item">
+            <span class="rule-number">4</span>
+            <p><strong>Smart Weakness Analyzer &amp; Mistake Review:</strong> After every quiz, QuizNova highlights strong and weak sub-topics and lets you launch a targeted revision quiz or practice any missed topic again.</p>
+          </li>
+          <li class="rule-item">
+            <span class="rule-number">5</span>
+            <p><strong>Accessibility &amp; Shortcuts:</strong> Use keys <strong>1–4</strong> to pick options, <strong>Left/Right Arrows</strong> to navigate questions, and the navbar <strong>Theme</strong> button to adjust themes, text size, high-contrast mode, or reduced motion.</p>
+          </li>
+        </ol>
+
+        <div class="cta-row">
+          <a href="index.html#categories" class="btn btn-primary">
+            Choose a Category
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+          </a>
+          <a href="quiz.html?daily=1&mode=exam&new=1" class="btn btn-secondary">Try Daily Challenge</a>
+          <a href="analytics.html" class="btn btn-secondary">View Analytics</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 QuizNova. Built for personalized, accessible online learning.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#categories">Categories</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="instructions.html">Instructions</a>
+        <a href="about.html">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/themes.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — QuizNova</title>
+  <meta name="description" content="Learn about QuizNova, a personalized static learning platform with Smart Weakness Analyzer, Analytics Dashboard, Gamification, and Accessibility.">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('quiznova_theme_v1');
+        var valid = ['light', 'dark', 'purple', 'blue', 'green', 'sunset'];
+        document.documentElement.setAttribute('data-theme', valid.indexOf(t) !== -1 ? t : 'dark');
+        var a = JSON.parse(localStorage.getItem('quiznova_a11y_v1') || '{}');
+        if (a.fontScale) document.documentElement.setAttribute('data-font-scale', a.fontScale);
+        if (a.highContrast) document.documentElement.setAttribute('data-contrast', 'high');
+        if (a.reducedMotion) document.documentElement.setAttribute('data-motion', 'reduce');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand" aria-label="QuizNova Home">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </span>
+        <span class="brand-text">Quiz<span>Nova</span></span>
+      </a>
+
+      <nav id="primary-nav" class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html#categories" class="nav-link">Categories</a>
+        <a href="analytics.html" class="nav-link">Analytics</a>
+        <a href="instructions.html" class="nav-link">Instructions</a>
+        <a href="about.html" class="nav-link active" aria-current="page">About</a>
+        <a href="index.html#categories" class="nav-cta">Start Quiz</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" type="button" class="theme-trigger-btn" aria-label="Customize theme and accessibility settings">
+          <span class="theme-trigger-dot" aria-hidden="true"></span>
+          <span id="theme-trigger-label" class="theme-label-text">Dark</span>
+        </button>
+
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <section class="page-hero">
+        <span class="badge">
+          <span class="badge-dot" aria-hidden="true"></span>
+          Hackathon Project Overview
+        </span>
+        <h1>About QuizNova</h1>
+        <p>An innovative, zero-dependency personalized learning platform combining adaptive topic diagnostics, analytics, gamification, and accessible design.</p>
+      </section>
+
+      <section class="about-grid" aria-label="Project details">
+        <article class="glass-card about-card">
+          <h2>Project Description</h2>
+          <p>
+            <strong>QuizNova</strong> transforms a static web quiz into a complete personalized learning companion. Students can take timed Exam Mode assessments or relaxed Practice Mode sessions across 10 subjects, diagnose weak sub-topics automatically, practice mistakes directly, complete Daily Challenges, and monitor growth in the Student Analytics Dashboard.
+          </p>
+        </article>
+
+        <article class="glass-card about-card">
+          <h2>Core Innovations</h2>
+          <p>
+            Features a Smart Weakness Analyzer with targeted revision quizzes, Learn from Mistakes filtering, real XP/streaks/badges stored locally without fake data, deterministic Daily Challenges, 6 CSS-variable themes, font scaling, high-contrast mode, and reduced-motion support.
+          </p>
+        </article>
+
+        <article class="glass-card about-card" style="grid-column: 1 / -1;">
+          <h2>Technologies Used</h2>
+          <p>
+            Engineered 100% with standard static web technologies so it works offline, loads instantly, requires no backend or paid APIs, and deploys anywhere in seconds.
+          </p>
+          <div class="tech-tags">
+            <span class="tech-tag">HTML5 Semantic Markup</span>
+            <span class="tech-tag">CSS3 Variables &amp; Accessibility</span>
+            <span class="tech-tag">Vanilla JavaScript (ES6+)</span>
+            <span class="tech-tag">localStorage (Analytics, XP &amp; Themes)</span>
+            <span class="tech-tag">sessionStorage (Active Quiz State)</span>
+            <span class="tech-tag">Responsive Mobile-First Layout</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="section" aria-labelledby="team-heading">
+        <div class="section-header">
+          <h2 id="team-heading" class="section-title">Hackathon Team</h2>
+          <p class="section-subtitle">Customize the placeholder names below in <code>about.html</code> before presenting or deploying.</p>
+        </div>
+
+        <div class="team-grid">
+          <article class="glass-card glass-card-interactive team-card">
+            <div class="avatar-circle" aria-hidden="true">M1</div>
+            <h3>Team Member 1 (Edit Name)</h3>
+            <p class="team-role">UI / UX &amp; Accessibility Lead</p>
+            <p class="team-bio">Crafted the 6-theme CSS system, font scaling, high-contrast mode, and responsive layout.</p>
+          </article>
+
+          <article class="glass-card glass-card-interactive team-card">
+            <div class="avatar-circle" aria-hidden="true">M2</div>
+            <h3>Team Member 2 (Edit Name)</h3>
+            <p class="team-role">Analytics &amp; Adaptive Logic</p>
+            <p class="team-bio">Built the Smart Weakness Analyzer, Student Analytics Dashboard, XP/streaks, and Exam/Practice modes.</p>
+          </article>
+
+          <article class="glass-card glass-card-interactive team-card">
+            <div class="avatar-circle" aria-hidden="true">M3</div>
+            <h3>Team Member 3 (Edit Name)</h3>
+            <p class="team-role">Curriculum &amp; QA Lead</p>
+            <p class="team-bio">Curated 200 topic-tagged questions across 10 categories and verified all end-to-end flows.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 QuizNova. Built for personalized, accessible online learning.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#categories">Categories</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="instructions.html">Instructions</a>
+        <a href="about.html">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/themes.js"></script>
+</body>
+</html>

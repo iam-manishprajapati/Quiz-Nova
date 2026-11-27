@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics Dashboard — QuizNova</title>
+  <meta name="description" content="Track your QuizNova learning progress, category performance, strongest and weakest topics, XP, streaks, and badges.">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('quiznova_theme_v1');
+        var valid = ['light', 'dark', 'purple', 'blue', 'green', 'sunset'];
+        document.documentElement.setAttribute('data-theme', valid.indexOf(t) !== -1 ? t : 'dark');
+        var a = JSON.parse(localStorage.getItem('quiznova_a11y_v1') || '{}');
+        if (a.fontScale) document.documentElement.setAttribute('data-font-scale', a.fontScale);
+        if (a.highContrast) document.documentElement.setAttribute('data-contrast', 'high');
+        if (a.reducedMotion) document.documentElement.setAttribute('data-motion', 'reduce');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand" aria-label="QuizNova Home">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </span>
+        <span class="brand-text">Quiz<span>Nova</span></span>
+      </a>
+
+      <nav id="primary-nav" class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html#categories" class="nav-link">Categories</a>
+        <a href="analytics.html" class="nav-link active" aria-current="page">Analytics</a>
+        <a href="instructions.html" class="nav-link">Instructions</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="index.html#categories" class="nav-cta">Start Quiz</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" type="button" class="theme-trigger-btn" aria-label="Customize theme and accessibility settings">
+          <span class="theme-trigger-dot" aria-hidden="true"></span>
+          <span id="theme-trigger-label" class="theme-label-text">Dark</span>
+        </button>
+
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <section class="page-hero">
+        <span class="badge">
+          <span class="badge-dot" aria-hidden="true"></span>
+          Personalized Learning Insights
+        </span>
+        <h1>Student Analytics Dashboard</h1>
+        <p>Track real performance across categories, strongest and weakest topics, XP, streaks, and recent attempts.</p>
+      </section>
+
+      <!-- Empty State -->
+      <section id="analytics-empty" class="glass-card result-card narrow-container" hidden>
+        <h2>No Quiz History Recorded Yet</h2>
+        <p class="performance-message">Complete your first quiz or Daily Challenge to unlock real category analytics, topic weakness detection, XP, and achievement badges.</p>
+        <div class="cta-row">
+          <a href="index.html#categories" class="btn btn-primary">Explore Categories</a>
+          <a href="quiz.html?daily=1&mode=exam&new=1" class="btn btn-secondary">Try Daily Challenge</a>
+        </div>
+      </section>
+
+      <!-- Live Analytics Dashboard -->
+      <div id="analytics-dashboard" hidden>
+        <section class="result-metrics" aria-label="Key learning statistics">
+          <article class="glass-card metric-box">
+            <strong id="kpi-quizzes">0</strong>
+            <span>Quizzes Attempted</span>
+          </article>
+          <article class="glass-card metric-box">
+            <strong id="kpi-average">0%</strong>
+            <span>Average Score</span>
+          </article>
+          <article class="glass-card metric-box metric-correct">
+            <strong id="kpi-best">0%</strong>
+            <span>Best Score</span>
+          </article>
+          <article class="glass-card metric-box">
+            <strong id="kpi-xp">0 XP</strong>
+            <span>Total XP</span>
+          </article>
+          <article class="glass-card metric-box">
+            <strong id="kpi-streak">0 Days</strong>
+            <span>Learning Streak</span>
+          </article>
+        </section>
+
+        <section class="glass-card analytics-panel" aria-label="Level progress">
+          <div class="analyzer-header">
+            <h2>Level &amp; Streak Progress</h2>
+            <button id="reset-progress-btn" type="button" class="btn btn-secondary btn-sm">Reset Progress</button>
+          </div>
+          <p id="level-summary-text" style="color: var(--text-secondary); font-size: 0.94rem;"></p>
+          <div class="progress-track level-bar-wrap">
+            <div id="level-progress-fill" class="progress-fill" style="width: 0%;"></div>
+          </div>
+        </section>
+
+        <section class="glass-card analytics-panel" aria-label="Category performance">
+          <div class="analyzer-header">
+            <h2>Category-Wise Performance</h2>
+          </div>
+          <div id="category-perf-list" class="topic-bars"></div>
+        </section>
+
+        <section class="glass-card analytics-panel" aria-label="Strongest and weakest topics">
+          <div class="analyzer-header">
+            <h2>Strongest &amp; Weakest Topics</h2>
+            <button id="practice-weakest-btn" type="button" class="btn btn-primary btn-sm" hidden>Practice Weakest Topics</button>
+          </div>
+          <div class="analyzer-columns">
+            <div class="topic-group-box">
+              <h3>Strongest Topics</h3>
+              <div id="analytics-strong-topics" class="topic-bars"></div>
+            </div>
+            <div class="topic-group-box">
+              <h3>Needs Focus (&lt;80%)</h3>
+              <div id="analytics-weak-topics" class="topic-bars"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="glass-card analytics-panel" aria-label="Achievement badges">
+          <div class="analyzer-header">
+            <h2>Achievement Badges</h2>
+          </div>
+          <div id="analytics-badges-grid" class="badges-grid"></div>
+        </section>
+
+        <section class="glass-card analytics-panel" aria-label="Recent quiz progress">
+          <div class="analyzer-header">
+            <h2>Recent Progress</h2>
+          </div>
+          <div id="recent-attempts-list" class="recent-attempts-list"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 QuizNova. Personalized learning &amp; analytics stored locally in your browser.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#categories">Categories</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="instructions.html">Instructions</a>
+        <a href="about.html">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/themes.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/analytics.js"></script>
+</body>
+</html>

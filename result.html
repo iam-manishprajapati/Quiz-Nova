@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Results — QuizNova</title>
+  <meta name="description" content="View your QuizNova score, Smart Weakness Analyzer insights, Learn from Mistakes review, XP earned, and time taken.">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('quiznova_theme_v1');
+        var valid = ['light', 'dark', 'purple', 'blue', 'green', 'sunset'];
+        document.documentElement.setAttribute('data-theme', valid.indexOf(t) !== -1 ? t : 'dark');
+        var a = JSON.parse(localStorage.getItem('quiznova_a11y_v1') || '{}');
+        if (a.fontScale) document.documentElement.setAttribute('data-font-scale', a.fontScale);
+        if (a.highContrast) document.documentElement.setAttribute('data-contrast', 'high');
+        if (a.reducedMotion) document.documentElement.setAttribute('data-motion', 'reduce');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand" aria-label="QuizNova Home">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </span>
+        <span class="brand-text">Quiz<span>Nova</span></span>
+      </a>
+
+      <nav id="primary-nav" class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html#categories" class="nav-link">Categories</a>
+        <a href="analytics.html" class="nav-link">Analytics</a>
+        <a href="instructions.html" class="nav-link">Instructions</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="index.html#categories" class="nav-cta">New Quiz</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" type="button" class="theme-trigger-btn" aria-label="Customize theme and accessibility settings">
+          <span class="theme-trigger-dot" aria-hidden="true"></span>
+          <span id="theme-trigger-label" class="theme-label-text">Dark</span>
+        </button>
+
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="container narrow-container">
+      <!-- Empty State -->
+      <section id="empty-result-card" class="glass-card result-card" hidden>
+        <h1>No Quiz Results Yet</h1>
+        <p class="performance-message">You haven't completed a quiz session yet. Pick a category, choose Exam or Practice Mode, and test your knowledge!</p>
+        <div class="cta-row">
+          <a href="index.html#categories" class="btn btn-primary">Choose a Category</a>
+          <a href="analytics.html" class="btn btn-secondary">Analytics Dashboard</a>
+        </div>
+      </section>
+
+      <!-- Score Summary Card -->
+      <section id="result-card" class="glass-card result-card" aria-labelledby="performance-title" hidden>
+        <div class="result-context-badges">
+          <span id="result-category-badge" class="badge">Category: Computer Science</span>
+          <span id="result-difficulty-badge" class="answered-pill">Difficulty: Easy</span>
+          <span id="result-mode-badge" class="answered-pill">Exam Mode</span>
+        </div>
+
+        <div id="xp-award-strip" class="xp-award-strip" aria-live="polite"></div>
+
+        <div id="timeout-note" class="submission-note" hidden>
+          Time expired — your quiz was automatically submitted.
+        </div>
+
+        <div class="score-ring-wrap" aria-label="Score percentage ring">
+          <svg class="score-ring" viewBox="0 0 160 160">
+            <defs>
+              <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8b5cf6"></stop>
+                <stop offset="100%" stop-color="#06b6d4"></stop>
+              </linearGradient>
+            </defs>
+            <circle class="score-ring-bg" cx="80" cy="80" r="68"></circle>
+            <circle id="score-ring-progress" class="score-ring-progress" cx="80" cy="80" r="68"></circle>
+          </svg>
+          <div class="score-ring-center">
+            <span id="score-percent" class="score-percent">0%</span>
+            <span id="score-fraction" class="score-fraction">0 / 5</span>
+          </div>
+        </div>
+
+        <h1 id="performance-title" class="performance-title">Calculating Result...</h1>
+        <p id="performance-message" class="performance-message"></p>
+
+        <div class="result-metrics">
+          <div class="metric-box">
+            <strong id="metric-total">0</strong>
+            <span>Total Questions</span>
+          </div>
+          <div class="metric-box metric-correct">
+            <strong id="metric-correct">0</strong>
+            <span>Correct</span>
+          </div>
+          <div class="metric-box metric-incorrect">
+            <strong id="metric-incorrect">0</strong>
+            <span>Incorrect</span>
+          </div>
+          <div class="metric-box metric-unanswered">
+            <strong id="metric-unanswered">0</strong>
+            <span>Unanswered</span>
+          </div>
+          <div class="metric-box">
+            <strong id="metric-time-taken">0s</strong>
+            <span>Time Taken</span>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <button id="mistakes-btn" type="button" class="btn btn-primary" hidden>Learn from Mistakes</button>
+          <button id="review-toggle-btn" type="button" class="btn btn-secondary" aria-expanded="false">Review Answers</button>
+          <button id="restart-btn" type="button" class="btn btn-secondary">Restart Quiz</button>
+          <a href="index.html#categories" class="btn btn-secondary">Choose Another Category</a>
+          <a href="analytics.html" class="btn btn-secondary">Analytics</a>
+          <a href="index.html" class="btn btn-secondary">Return Home</a>
+        </div>
+      </section>
+
+      <!-- Smart Weakness Analyzer Card -->
+      <section id="weakness-analyzer-card" class="glass-card analyzer-card" aria-labelledby="analyzer-heading" hidden>
+        <div class="analyzer-header">
+          <div>
+            <span class="badge" style="margin-bottom: 0.4rem;">Smart Weakness Analyzer</span>
+            <h2 id="analyzer-heading">Topic-by-Topic Breakdown</h2>
+          </div>
+          <button id="revision-quiz-btn" type="button" class="btn btn-primary btn-sm" hidden>Practice Weak Topics</button>
+        </div>
+
+        <div class="analyzer-columns">
+          <div class="topic-group-box">
+            <h3>Strong Topics (70%+)</h3>
+            <div id="strong-topics-list" class="topic-bars"></div>
+          </div>
+          <div class="topic-group-box">
+            <h3>Weak Topics (&lt;70%)</h3>
+            <div id="weak-topics-list" class="topic-bars"></div>
+          </div>
+        </div>
+
+        <div id="suggestions-list" class="suggestion-list" aria-label="Personalized improvement suggestions"></div>
+      </section>
+
+      <!-- Answer Review & Learn from Mistakes Section -->
+      <section id="review-section" class="review-section" aria-labelledby="review-heading" hidden>
+        <div class="review-header">
+          <h2 id="review-heading" class="section-title">Answer Review &amp; Learn from Mistakes</h2>
+          <div class="review-tabs" role="group" aria-label="Filter answer review">
+            <button id="filter-all-btn" type="button" class="seg-btn is-selected">All Questions</button>
+            <button id="filter-mistakes-btn" type="button" class="seg-btn">Mistakes Only</button>
+          </div>
+        </div>
+        <div id="review-list" class="review-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 QuizNova. Built for personalized, accessible online learning.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#categories">Categories</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="instructions.html">Instructions</a>
+        <a href="about.html">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/themes.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/result.js"></script>
+</body>
+</html>

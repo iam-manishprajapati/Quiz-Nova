@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Quiz — QuizNova</title>
+  <meta name="description" content="Answer randomized quiz questions in Exam Mode or Practice Mode on QuizNova.">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('quiznova_theme_v1');
+        var valid = ['light', 'dark', 'purple', 'blue', 'green', 'sunset'];
+        document.documentElement.setAttribute('data-theme', valid.indexOf(t) !== -1 ? t : 'dark');
+        var a = JSON.parse(localStorage.getItem('quiznova_a11y_v1') || '{}');
+        if (a.fontScale) document.documentElement.setAttribute('data-font-scale', a.fontScale);
+        if (a.highContrast) document.documentElement.setAttribute('data-contrast', 'high');
+        if (a.reducedMotion) document.documentElement.setAttribute('data-motion', 'reduce');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand" aria-label="QuizNova Home">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </span>
+        <span class="brand-text">Quiz<span>Nova</span></span>
+      </a>
+
+      <nav id="primary-nav" class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html#categories" class="nav-link">Categories</a>
+        <a href="analytics.html" class="nav-link">Analytics</a>
+        <a href="instructions.html" class="nav-link">Instructions</a>
+        <a href="about.html" class="nav-link">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" type="button" class="theme-trigger-btn" aria-label="Customize theme and accessibility settings">
+          <span class="theme-trigger-dot" aria-hidden="true"></span>
+          <span id="theme-trigger-label" class="theme-label-text">Dark</span>
+        </button>
+
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <!-- Graceful Invalid Configuration Error Card -->
+      <section id="quiz-error-card" class="glass-card result-card narrow-container" hidden>
+        <h1 id="quiz-error-title">Quiz Configuration Issue</h1>
+        <p id="quiz-error-message" class="performance-message"></p>
+        <div class="cta-row">
+          <button id="quiz-fallback-btn" type="button" class="btn btn-primary" hidden>Adjust &amp; Start</button>
+          <a href="index.html#categories" class="btn btn-secondary">Choose Another Category</a>
+        </div>
+      </section>
+
+      <!-- Active Quiz Workspace -->
+      <section id="quiz-workspace" class="quiz-shell" aria-label="Quiz workspace">
+        <div class="glass-card quiz-topbar">
+          <div class="quiz-context-row">
+            <div class="quiz-context-tags">
+              <span id="quiz-category-badge" class="badge">Category</span>
+              <span id="quiz-difficulty-badge" class="answered-pill">Difficulty</span>
+              <span id="quiz-mode-badge" class="answered-pill">Exam Mode</span>
+            </div>
+            <div id="timer-badge" class="timer-badge" aria-live="polite" aria-label="Quiz timer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span id="timer-display">05:00</span>
+            </div>
+          </div>
+
+          <div class="quiz-meta-row">
+            <p id="question-counter" class="question-counter">Question 1 of 5</p>
+            <span id="answered-counter" class="answered-pill">0 / 5 Answered</span>
+          </div>
+
+          <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" aria-label="Quiz progress">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+
+          <div id="question-palette" class="question-palette" aria-label="Question navigator"></div>
+        </div>
+
+        <article class="glass-card question-card" aria-live="polite">
+          <span id="question-topic" class="question-topic">Topic</span>
+          <h1 id="question-text" class="question-text">Loading question...</h1>
+
+          <div id="options-list" class="options-list" role="radiogroup" aria-labelledby="question-text"></div>
+
+          <!-- Instant Feedback Box for Practice Mode -->
+          <div id="practice-feedback" class="practice-feedback" role="status" aria-live="polite" hidden>
+            <p id="practice-feedback-title" class="practice-feedback-title"></p>
+            <p id="practice-feedback-body" class="practice-feedback-body"></p>
+          </div>
+
+          <div class="quiz-controls">
+            <div class="quiz-nav-group">
+              <button id="prev-btn" type="button" class="btn btn-secondary" aria-label="Previous question">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                Previous
+              </button>
+              <button id="next-btn" type="button" class="btn btn-primary" aria-label="Next question">
+                Next
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+
+            <button id="submit-btn" type="button" class="btn btn-success">
+              Submit Quiz
+            </button>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <!-- Confirmation Modal -->
+  <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-title" hidden>
+    <div class="modal-card">
+      <h2 id="confirm-title">Submit Quiz?</h2>
+      <p>Once submitted, your answers will be evaluated, topic strengths/weaknesses analyzed, and progress saved.</p>
+      <div class="modal-summary">
+        <div class="modal-stat">
+          <strong id="modal-answered">0</strong>
+          <span>Answered</span>
+        </div>
+        <div class="modal-stat">
+          <strong id="modal-unanswered">0</strong>
+          <span>Unanswered</span>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="cancel-submit-btn" type="button" class="btn btn-secondary">Keep Reviewing</button>
+        <button id="confirm-submit-btn" type="button" class="btn btn-success">Confirm Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 QuizNova. Built for personalized, accessible online learning.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#categories">Categories</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="instructions.html">Instructions</a>
+        <a href="about.html">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/themes.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>
